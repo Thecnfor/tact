@@ -1,0 +1,35 @@
+{
+  "name": "tact",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.23.0",
+  "scripts": {
+    "dev": "pnpm --filter @tact/desktop dev",
+    "build": "pnpm --filter @tact/contracts build && pnpm --filter @tact/core build && pnpm --filter @tact/design-system build && pnpm --filter @tact/desktop build",
+    "build:sidecar": "bun run --cwd sidecar build",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test && pnpm test:tools",
+    "test:tools": "node --test tools/*.test.mjs",
+    "lint": "biome lint .",
+    "format": "biome format --write .",
+    "check": "biome check .",
+    "knip": "knip",
+    "arch:check": "node tools/arch_check.mjs",
+    "verify:contracts": "node tools/verify_contracts.mjs",
+    "contracts:sync": "node tools/sync_contracts.mjs",
+    "templates:sync": "node tools/sync_templates.mjs",
+    "version:sync": "node tools/version_sync.mjs",
+    "version:check": "node tools/version_sync.mjs --check",
+    "smoke:desktop": "node tools/smoke_desktop_bridge.mjs",
+    "package:linux": "pnpm run build && pnpm --filter @tact/desktop package:linux",
+    "package:win": "pnpm run build && pnpm --filter @tact/desktop package:win",
+    "package:mac": "pnpm run build && pnpm --filter @tact/desktop package:mac"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.9",
+    "knip": "^6.48.0",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}

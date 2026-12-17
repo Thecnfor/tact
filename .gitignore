@@ -1,0 +1,44 @@
+# 依赖与包管理器缓存
+node_modules/
+.pnpm-store/
+
+# 编译、打包与测试产物
+dist/
+out/
+build/
+coverage/
+test-results/
+playwright-report/
+blob-report/
+.vite/
+*.tsbuildinfo
+
+# 本地环境、密钥与证书
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.keystore
+
+# 本地运行状态与临时工作区
+.local-workspace/
+*.log
+logs/
+.DS_Store
+
+# Local runtime data (QA profiles, secrets, sqlite)
+*.db
+*.db-wal
+*.db-shm
+profiles/
+secrets/
+
+# Live acceptance run artifacts and the throwaway Chrome profile
+.tmp-live-profile/
+.tmp-debug/
+
+# Reference installer (large third-party binary, kept local)
+/docs/laizan-0.1.1-setup.exe

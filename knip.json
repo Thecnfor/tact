@@ -1,0 +1,15 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "ignore": ["apps/desktop/src/renderer/public/**"],
+  "ignoreExportsUsedInFile": true,
+  "ignoreBinaries": ["Xvfb"],
+  "ignoreDependencies": ["zod", "chromium-bidi"],
+  "workspaces": {
+    "apps/desktop": {
+      "entry": ["scripts/*.mjs"]
+    },
+    "sidecar": {
+      "entry": ["src/index.ts", "scripts/*.ts"]
+    }
+  }
+}
