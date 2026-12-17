@@ -1,0 +1,54 @@
+{
+  "name": "@tact/desktop",
+  "version": "0.2.0",
+  "description": "tact — 本地/预发布 Web 应用 QA 工作流自动化桌面端",
+  "author": {
+    "name": "tact",
+    "email": "dev@tact.local"
+  },
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "main": "./out/main/index.mjs",
+  "scripts": {
+    "build": "pnpm run typecheck && electron-vite build",
+    "typecheck": "tsc -p tsconfig.node.json --noEmit && tsc -p tsconfig.web.json --noEmit",
+    "test": "vitest run --passWithNoTests --exclude '**/dist/**' --exclude '**/out/**'",
+    "dev": "node scripts/dev.mjs",
+    "package:dir": "electron-builder --linux dir --config electron-builder.yml",
+    "package:linux": "electron-builder --linux AppImage deb --config electron-builder.yml",
+    "package:win": "electron-builder --win nsis portable --x64 --config electron-builder.yml",
+    "package:mac": "electron-builder --mac dmg --config electron-builder.yml"
+  },
+  "dependencies": {
+    "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource-variable/geist-mono": "^5.3.0",
+    "@orpc/client": "^1.16.7",
+    "@orpc/server": "^1.16.7",
+    "@tact/contracts": "workspace:*",
+    "@tact/core": "workspace:*",
+    "@tact/design-system": "workspace:*",
+    "@tanstack/react-query": "^5.108.4",
+    "@tanstack/react-router": "1.170.46",
+    "lucide-react": "^1.81.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tw-animate-css": "^1.4.0",
+    "zod": "^4.6.7",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "electron": "45.5.0",
+    "electron-builder": "^26.18.1",
+    "electron-vite": "^6.0.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0"
+  },
+  "desktopName": "tact.desktop"
+}

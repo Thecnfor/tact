@@ -1,0 +1,54 @@
+appId: com.tact.desktop
+productName: tact
+# Packaging runs locally via `pnpm package:*`; never auto-publish.
+publish: null
+artifactName: ${productName}-${version}-${os}-${arch}.${ext}
+executableName: tact
+directories:
+  output: ../../build/desktop
+  buildResources: ../../assets
+asar: true
+npmRebuild: false
+files:
+  - out/**
+  - package.json
+extraResources:
+  - from: ../../build/bin
+    to: build/bin
+    filter:
+      - '**/*'
+      - '!**/*~'
+win:
+  icon: ../../assets/icon.png
+  target:
+    - nsis
+    - portable
+nsis:
+  oneClick: true
+  perMachine: false
+  runAfterFinish: true
+  createDesktopShortcut: always
+  createStartMenuShortcut: true
+  shortcutName: tact
+  deleteAppDataOnUninstall: false
+  artifactName: ${productName}-${version}-${os}-${arch}-Setup.${ext}
+portable:
+  artifactName: ${productName}-${version}-${os}-${arch}-Portable.${ext}
+linux:
+  icon: ../../assets/icon.png
+  category: Development
+  synopsis: 本地 Web 应用 QA 工作流自动化桌面端
+  syncDesktopName: true
+  target:
+    - AppImage
+    - deb
+    - pacman
+deb:
+  packageName: tact
+pacman:
+  packageName: tact
+mac:
+  icon: ../../assets/icon.png
+  category: public.app-category.developer-tools
+  target:
+    - dmg
