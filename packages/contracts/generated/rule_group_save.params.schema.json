@@ -1,0 +1,157 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "accountId": {
+      "type": "string"
+    },
+    "group": {
+      "$ref": "#/$defs/__schema0"
+    }
+  },
+  "required": [
+    "accountId",
+    "group"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "__schema0": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "accountId": {
+          "type": "string"
+        },
+        "parentId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "position": {
+          "default": 0,
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "manual",
+            "ai"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "relation": {
+          "default": "or",
+          "type": "string",
+          "enum": [
+            "or",
+            "and"
+          ]
+        },
+        "matchers": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "field": {
+                "type": "string",
+                "enum": [
+                  "nickName",
+                  "title",
+                  "tag"
+                ]
+              },
+              "keyword": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "field",
+              "keyword"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "aiPrompt": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fixtures": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "attachment": {
+          "default": null,
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "file",
+                    "folder"
+                  ]
+                },
+                "path": {
+                  "type": "string"
+                },
+                "extensions": {
+                  "default": [],
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "kind",
+                "path",
+                "extensions"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "children": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema0"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "accountId",
+        "parentId",
+        "position",
+        "kind",
+        "name",
+        "relation",
+        "matchers",
+        "aiPrompt",
+        "fixtures",
+        "attachment",
+        "children"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

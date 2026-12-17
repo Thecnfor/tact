@@ -1,0 +1,348 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "req": {
+      "type": "object",
+      "properties": {
+        "accountId": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "settings": {
+          "default": null,
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "version": {
+                  "default": 2,
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "ruleGroups": {
+                  "default": [],
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema0"
+                  }
+                },
+                "blockKeywords": {
+                  "default": [],
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "authorBlockKeywords": {
+                  "default": [],
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "dwell": {
+                  "default": {
+                    "enabled": false,
+                    "minSeconds": 5,
+                    "maxSeconds": 15
+                  },
+                  "type": "object",
+                  "properties": {
+                    "enabled": {
+                      "default": false,
+                      "type": "boolean"
+                    },
+                    "minSeconds": {
+                      "default": 5,
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "maxSeconds": {
+                      "default": 15,
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "enabled",
+                    "minSeconds",
+                    "maxSeconds"
+                  ],
+                  "additionalProperties": false
+                },
+                "activity": {
+                  "default": {
+                    "enabled": false,
+                    "richMinRecent": 2,
+                    "richWindowHours": 48,
+                    "sparseMinRecent": 1,
+                    "sparseWindowHours": 24
+                  },
+                  "type": "object",
+                  "properties": {
+                    "enabled": {
+                      "default": false,
+                      "type": "boolean"
+                    },
+                    "richMinRecent": {
+                      "default": 2,
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "richWindowHours": {
+                      "default": 48,
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "sparseMinRecent": {
+                      "default": 1,
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "sparseWindowHours": {
+                      "default": 24,
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "enabled",
+                    "richMinRecent",
+                    "richWindowHours",
+                    "sparseMinRecent",
+                    "sparseWindowHours"
+                  ],
+                  "additionalProperties": false
+                },
+                "limits": {
+                  "default": {
+                    "maxActions": 10,
+                    "maxDurationSeconds": 1800,
+                    "consecutiveFailureLimit": 5
+                  },
+                  "type": "object",
+                  "properties": {
+                    "maxActions": {
+                      "default": 10,
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "maxDurationSeconds": {
+                      "default": 1800,
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    },
+                    "consecutiveFailureLimit": {
+                      "default": 5,
+                      "type": "integer",
+                      "minimum": -9007199254740991,
+                      "maximum": 9007199254740991
+                    }
+                  },
+                  "required": [
+                    "maxActions",
+                    "maxDurationSeconds",
+                    "consecutiveFailureLimit"
+                  ],
+                  "additionalProperties": false
+                },
+                "fixtureCooldownMs": {
+                  "default": 1800000,
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "plan": {
+                  "default": null,
+                  "anyOf": [
+                    {},
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "version",
+                "ruleGroups",
+                "blockKeywords",
+                "authorBlockKeywords",
+                "dwell",
+                "activity",
+                "limits",
+                "fixtureCooldownMs",
+                "plan"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "accountId",
+        "url",
+        "settings"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "req"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "__schema0": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "accountId": {
+          "type": "string"
+        },
+        "parentId": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "position": {
+          "default": 0,
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "manual",
+            "ai"
+          ]
+        },
+        "name": {
+          "type": "string"
+        },
+        "relation": {
+          "default": "or",
+          "type": "string",
+          "enum": [
+            "or",
+            "and"
+          ]
+        },
+        "matchers": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "field": {
+                "type": "string",
+                "enum": [
+                  "nickName",
+                  "title",
+                  "tag"
+                ]
+              },
+              "keyword": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "field",
+              "keyword"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "aiPrompt": {
+          "default": null,
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fixtures": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "attachment": {
+          "default": null,
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "file",
+                    "folder"
+                  ]
+                },
+                "path": {
+                  "type": "string"
+                },
+                "extensions": {
+                  "default": [],
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "kind",
+                "path",
+                "extensions"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "children": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema0"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "accountId",
+        "parentId",
+        "position",
+        "kind",
+        "name",
+        "relation",
+        "matchers",
+        "aiPrompt",
+        "fixtures",
+        "attachment",
+        "children"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
